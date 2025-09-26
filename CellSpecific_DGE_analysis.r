@@ -180,9 +180,9 @@ for (celltype in target_celltypes1) {
     }
 }
 
-# ============================================================================
+############################################################
 # FILTER AND RANK RESULTS TREATMENT 1 -----
-# ============================================================================
+############################################################
 
 # Filter significant genes (using Wilcoxon results as example)
 significant_genes_endocrine1 <- dge_results1$Endocrine[dge_results1$Endocrine$p_val_adj < 0.05 & abs(dge_results1$Endocrine$avg_log2FC) > 0.5, ]
@@ -193,9 +193,9 @@ significant_genes_endocrine1 <- significant_genes_endocrine[order(significant_ge
 significant_genes_tuft1 <- significant_genes_tuft[order(significant_genes_tuft$p_val_adj), ]
 
 
-# ============================================================================
+############################################################
 # VISUALIZATION TREATMENT 1 -----
-# ============================================================================
+############################################################
 
 # 1. Volcano plot
 volcano_plot1 <- EnhancedVolcano(
@@ -226,9 +226,9 @@ ma_plot1 <- ggplot(dge_results1$Tuft, aes(x = (pct.1 + pct.2)/2, y = avg_log2FC)
     ) +
     theme_minimal()
 
-# ============================================================================
+############################################################
 # SAVE RESULTS TREATMENT 1 -----
-# ============================================================================
+############################################################
 
 # Save all results
 write.csv(dge_results1$Endocrine, "dge_treatment1_vs_control_mast_endocrine.csv", row.names = TRUE)
@@ -312,9 +312,9 @@ for (celltype in target_celltypes2) {
     }
 }
 
-# ============================================================================
+############################################################
 # FILTER AND RANK RESULTS TREATMENT 2 -----
-# ============================================================================
+############################################################
 
 # Filter significant genes (using Wilcoxon results as example)
 significant_genes_endocrine2 <- dge_results2$Endocrine[dge_results2$Endocrine$p_val_adj < 0.05 & abs(dge_results2$Endocrine$avg_log2FC) > 0.5, ]
@@ -325,9 +325,9 @@ significant_genes_endocrine2 <- significant_genes_endocrine[order(significant_ge
 significant_genes_tuft2 <- significant_genes_tuft[order(significant_genes_tuft$p_val_adj), ]
 
 
-# ============================================================================
+############################################################
 # VISUALIZATION TREATMENT 2 -----
-# ============================================================================
+############################################################
 
 # 1. Volcano plot
 volcano_plot2 <- EnhancedVolcano(
@@ -358,9 +358,9 @@ ma_plot2 <- ggplot(dge_results2$Tuft, aes(x = (pct.1 + pct.2)/2, y = avg_log2FC)
     ) +
     theme_minimal()
 
-# ============================================================================
+############################################################
 # SAVE RESULTS TREATMENT 2 -----
-# ============================================================================
+############################################################
 
 # Save all results
 write.csv(dge_results2$Endocrine, "dge_treatment2_vs_control_mast_endocrine.csv", row.names = TRUE)

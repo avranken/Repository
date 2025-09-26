@@ -14,9 +14,9 @@ library(MAST)
 # Set Seurat v5 options
 options(Seurat.object.assay.version = "v5")
 
-# ============================================================================
+############################################################
 # DATA PREPARATION -----
-# ============================================================================
+############################################################
 
 # Load your data (adjust file paths as needed)
 expression_matrix <- readRDS("atlas_tpm_norm.rds")
@@ -38,9 +38,9 @@ seurat_obj$condition <- case_when(
   seurat_obj$orig.ident == "B9" | seurat_obj$orig.ident == "B10" ~ 2
 )
 
-# ============================================================================
+############################################################
 # SUBSET DATA FOR CONTROL vs TREATMENT 1 -----
-# ============================================================================
+############################################################
 
 # Subset to only control and treatment 1 cells
 seurat_subset1 <- subset(seurat_obj, subset = condition %in% c("0", "1"))
@@ -54,9 +54,9 @@ LayerData(seurat_subset1, assay = "RNA", layer = "data") <- as.matrix(expression
 # Join layers if you have multiple layers (v5 feature)
 seurat_subset1[["RNA"]] <- JoinLayers(seurat_subset1[["RNA"]])
 
-# ============================================================================
+############################################################
 # SUBSET DATA FOR CONTROL vs TREATMENT 2 -----
-# ============================================================================
+############################################################
 
 # Subset to only control and treatment 1 cells
 seurat_subset2 <- subset(seurat_obj, subset = condition %in% c("0", "2"))
@@ -70,9 +70,9 @@ LayerData(seurat_subset2, assay = "RNA", layer = "data") <- as.matrix(expression
 # Join layers if you have multiple layers (v5 feature)
 seurat_subset2[["RNA"]] <- JoinLayers(seurat_subset2[["RNA"]])
 
-# ============================================================================
+############################################################
 # MAST DIFFERENTIAL GENE EXPRESSION ANALYSIS TREATMENT 1 -----
-# ============================================================================
+############################################################
 
 # Set the identity for comparison
 Idents(seurat_subset1) <- seurat_subset1$condition
@@ -91,9 +91,9 @@ dge_mast1 <- FindMarkers(
 
 dge_mast1$gene <- rownames(dge_mast1)
 
-# ============================================================================
+############################################################
 # MAST DIFFERENTIAL GENE EXPRESSION ANALYSIS TREATMENT 2 -----
-# ============================================================================
+############################################################
 
 # Set the identity for comparison
 Idents(seurat_subset2) <- seurat_subset2$condition
@@ -112,9 +112,9 @@ dge_mast2 <- FindMarkers(
 
 dge_mast2$gene <- rownames(dge_mast2)
 
-# ============================================================================
+############################################################
 # FILTER AND RANK RESULTS TREATMENT 1 -----
-# ============================================================================
+############################################################
 
 # Filter significant genes
 significant_genes1 <- dge_mast1[dge_mast1$p_val_adj < 0.05 & abs(dge_mast1$avg_log2FC) > 0.5, ]
@@ -122,9 +122,9 @@ significant_genes1 <- dge_mast1[dge_mast1$p_val_adj < 0.05 & abs(dge_mast1$avg_l
 # Sort by adjusted p-value
 significant_genes1 <- significant_genes1[order(significant_genes1$p_val_adj), ]
 
-# ============================================================================
+############################################################
 # FILTER AND RANK RESULTS TREATMENT 2 -----
-# ============================================================================
+############################################################
 
 # Filter significant genes
 significant_genes2 <- dge_mast2[dge_mast2$p_val_adj < 0.05 & abs(dge_mast2$avg_log2FC) > 0.5, ]
@@ -132,9 +132,9 @@ significant_genes2 <- dge_mast2[dge_mast2$p_val_adj < 0.05 & abs(dge_mast2$avg_l
 # Sort by adjusted p-value
 significant_genes2 <- significant_genes2[order(significant_genes2$p_val_adj), ]
 
-# ============================================================================
+############################################################
 # VISUALIZATION TREATMENT 1
-# ============================================================================
+############################################################
 
 # 1. Volcano plot
 volcano_plot1 <- EnhancedVolcano(
@@ -165,9 +165,9 @@ ma_plot1 <- ggplot(dge_mast1, aes(x = (pct.1 + pct.2)/2, y = avg_log2FC)) +
   ) +
   theme_minimal()
 
-# ============================================================================
+############################################################
 # VISUALIZATION TREATMENT 2
-# ============================================================================
+############################################################
 
 # 1. Volcano plot
 volcano_plot2 <- EnhancedVolcano(
@@ -198,9 +198,9 @@ ma_plot2 <- ggplot(dge_mast2, aes(x = (pct.1 + pct.2)/2, y = avg_log2FC)) +
   ) +
   theme_minimal()
 
-# ============================================================================
+############################################################
 # SAVE RESULTS
-# ============================================================================
+############################################################
 
 # Save all results
 write.csv(dge_mast1, "dge_treatment1_vs_control_mast.csv", row.names = TRUE)
